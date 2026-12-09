@@ -12,7 +12,16 @@ export function formatPrice(price: number): string {
   return MXN.format(price);
 }
 
-/** Stock siempre con su unidad: "12 pieza", "7.5 kg". */
+const PLURAL: Record<Unit, string> = {
+  pieza: "piezas",
+  litro: "litros",
+  kg: "kg",
+};
+
+/**
+ * Stock siempre con su unidad. Si es uno solo, singular ("1 pieza",
+ * "1 litro"); si son varios, plural ("12 piezas", "0 litros").
+ */
 export function formatStock(stock: number, unit: Unit): string {
-  return `${stock} ${unit}`;
+  return `${stock} ${stock === 1 ? unit : PLURAL[unit]}`;
 }
