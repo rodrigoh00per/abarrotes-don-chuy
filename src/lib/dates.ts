@@ -12,3 +12,14 @@ export function todayInMexicoCity(now: Date = new Date()): string {
     parts.find((p) => p.type === type)?.value ?? "";
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
+
+/**
+ * Suma (o resta, si es negativo) días a una fecha "YYYY-MM-DD".
+ * Trabaja en UTC solo para hacer la cuenta del calendario:
+ * así no influyen la hora ni los cambios de horario.
+ */
+export function addDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day + days));
+  return date.toISOString().slice(0, 10);
+}

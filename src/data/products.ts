@@ -1,7 +1,7 @@
 // Datos de prueba. Solo se importan desde Server Components:
 // aquí vive `cost`, que nunca debe llegar al navegador.
 import { io } from "next/cache";
-import { todayInMexicoCity } from "@/lib/dates";
+import { addDays, todayInMexicoCity } from "@/lib/dates";
 import type { Product } from "@/lib/types";
 
 export async function getProducts(): Promise<Product[]> {
@@ -20,7 +20,7 @@ export async function getProducts(): Promise<Product[]> {
       price: 28,
       cost: 22,
       stock: 12,
-      expirationDate: "2027-01-15",
+      expirationDate: addDays(today, 30),
     },
     {
       id: "leche-paquete-6",
@@ -30,7 +30,7 @@ export async function getProducts(): Promise<Product[]> {
       price: 120,
       cost: 96,
       stock: 4,
-      expirationDate: "2027-01-15",
+      expirationDate: addDays(today, 30),
     },
     {
       id: "frijol-granel",
@@ -40,7 +40,7 @@ export async function getProducts(): Promise<Product[]> {
       price: 34,
       cost: 26,
       stock: 7.5,
-      expirationDate: "2027-06-30",
+      expirationDate: addDays(today, 180),
     },
     {
       id: "azucar-granel",
@@ -50,7 +50,7 @@ export async function getProducts(): Promise<Product[]> {
       price: 32,
       cost: 27,
       stock: 3.25,
-      expirationDate: "2027-09-01",
+      expirationDate: addDays(today, 270),
     },
     {
       id: "jabon-barra",
@@ -70,7 +70,7 @@ export async function getProducts(): Promise<Product[]> {
       price: 25,
       cost: 17,
       stock: 0,
-      expirationDate: "2027-11-30",
+      expirationDate: addDays(today, 365),
     },
     {
       id: "yogur-natural",
