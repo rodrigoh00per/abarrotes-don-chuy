@@ -29,17 +29,24 @@ async function ProductList() {
   // permitidos (lista blanca): si mañana Product gana otro campo privado,
   // tampoco se filtra. TypeScript marca error si alguien agrega `cost`,
   // porque PublicProduct no lo tiene.
-  const publicProducts: PublicProduct[] = products.map((product) => ({
-    id: product.id,
-    name: product.name,
-    category: product.category,
-    unit: product.unit,
-    price: product.price,
-    stock: product.stock,
-    expirationDate: product.expirationDate,
-    expirationLabel: formatDate(product.expirationDate),
-    isExpired: isExpired(product.expirationDate, today),
-  }));
+  const publicProducts: PublicProduct[] = products.map((product) => {
+    // Sin existencia no hay nada que caduque: se muestra "—" y nunca
+    // "Caducado", aunque el dato traiga una fecha.
+    const expirationDate =
+      product.stock === 0 ? undefined : product.expirationDate;
+
+    return {
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      unit: product.unit,
+      price: product.price,
+      stock: product.stock,
+      expirationDate,
+      expirationLabel: formatDate(expirationDate),
+      isExpired: isExpired(expirationDate, today),
+    };
+  });
 
   // Al buscador (Client Component) solo le llega la lista sin `cost`.
   return <ProductSearch products={publicProducts} />;
