@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ProductCard from "@/components/ProductCard";
+import ProductSearch from "@/components/ProductSearch";
 import { getProducts } from "@/data/products";
 import { formatDate, isExpired, todayInMexicoCity } from "@/lib/dates";
 import type { PublicProduct } from "@/lib/types";
@@ -41,14 +41,6 @@ async function ProductList() {
     isExpired: isExpired(product.expirationDate, today),
   }));
 
-  // Paso 6: esta lista se pasa al buscador (Client Component).
-  return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {publicProducts.map((product) => (
-        <li key={product.id} className="min-w-0">
-          <ProductCard product={product} />
-        </li>
-      ))}
-    </ul>
-  );
+  // Al buscador (Client Component) solo le llega la lista sin `cost`.
+  return <ProductSearch products={publicProducts} />;
 }
