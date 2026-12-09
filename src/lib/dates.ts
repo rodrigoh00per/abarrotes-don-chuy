@@ -23,3 +23,23 @@ export function addDays(isoDate: string, days: number): string {
   const date = new Date(Date.UTC(year, month - 1, day + days));
   return date.toISOString().slice(0, 10);
 }
+
+/**
+ * Caducado = la fecha ya pasó. Si caduca hoy, todavía NO está caducado.
+ * Compara textos "YYYY-MM-DD": ese formato ordena igual que el calendario
+ * y no tiene hora. `today` debe venir de todayInMexicoCity().
+ */
+export function isExpired(
+  expirationDate: string | undefined,
+  today: string,
+): boolean {
+  if (!expirationDate) return false;
+  return expirationDate < today;
+}
+
+/** "YYYY-MM-DD" → "dd/mm/aaaa". Sin fecha → "—". */
+export function formatDate(isoDate: string | undefined): string {
+  if (!isoDate) return "—";
+  const [year, month, day] = isoDate.split("-");
+  return `${day}/${month}/${year}`;
+}
